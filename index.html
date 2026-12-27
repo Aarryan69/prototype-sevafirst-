@@ -57,9 +57,9 @@
         </div>
         <div class="dp-body">
           <div class="dp-row">
-            <div class="dp-mini-card urgent"><div class="dc-label">⚡ Urgent</div><div class="dc-num">3</div></div>
-            <div class="dp-mini-card ok"><div class="dc-label">✅ Processed</div><div class="dc-num">14</div></div>
-            <div class="dp-mini-card info"><div class="dc-label">📦 Pending</div><div class="dc-num">7</div></div>
+            <div class="dp-mini-card urgent"><div class="dc-label">⚡ Urgent</div><div class="dc-num" id="hero-urgent">3</div></div>
+            <div class="dp-mini-card ok"><div class="dc-label">✅ Logged</div><div class="dc-num" id="hero-logged">7</div></div>
+            <div class="dp-mini-card info"><div class="dc-label">📦 Active</div><div class="dc-num" id="hero-active">8</div></div>
           </div>
           <div class="dp-batch-row">
             <div class="dp-batch-item">
@@ -216,7 +216,8 @@
           <p class="page-sub">Azadpur Mandi, New Delhi · <span id="live-time" class="live-badge">Live</span></p>
         </div>
         <div class="topbar-actions">
-          <div class="alert-chip urgent">⚡ 3 Urgent Batches</div>
+          <span class="synthetic-note">Illustrative Demo Data</span>
+          <div class="alert-chip urgent" id="dash-urgent-chip">⚡ 3 Urgent Batches</div>
           <button class="btn btn-primary" onclick="showPage('page-register')">+ Register Batch</button>
         </div>
       </div>
@@ -226,7 +227,7 @@
         <div class="kpi-card kpi-urgent">
           <div class="kpi-icon">⚡</div>
           <div class="kpi-info">
-            <div class="kpi-num">3</div>
+            <div class="kpi-num" id="kpi-urgent-num">3</div>
             <div class="kpi-lbl">Urgent Batches</div>
           </div>
           <div class="kpi-trend up">▲ Action Needed</div>
@@ -234,26 +235,26 @@
         <div class="kpi-card kpi-processed">
           <div class="kpi-icon">✅</div>
           <div class="kpi-info">
-            <div class="kpi-num">14</div>
-            <div class="kpi-lbl">Processed Today</div>
+            <div class="kpi-num" id="kpi-processed-num">7</div>
+            <div class="kpi-lbl">Logged Outcomes</div>
           </div>
-          <div class="kpi-trend good">+2 from yesterday</div>
+          <div class="kpi-trend good">Verified log</div>
         </div>
         <div class="kpi-card kpi-pending">
           <div class="kpi-icon">📦</div>
           <div class="kpi-info">
-            <div class="kpi-num">7</div>
-            <div class="kpi-lbl">Awaiting Review</div>
+            <div class="kpi-num" id="kpi-pending-num">5</div>
+            <div class="kpi-lbl">Pending / In Review</div>
           </div>
-          <div class="kpi-trend neutral">Stable</div>
+          <div class="kpi-trend neutral">Active queue</div>
         </div>
         <div class="kpi-card kpi-value">
           <div class="kpi-icon">💰</div>
           <div class="kpi-info">
-            <div class="kpi-num">₹4,280</div>
-            <div class="kpi-lbl">Value Recovered</div>
+            <div class="kpi-num" id="kpi-value-num">₹3,618</div>
+            <div class="kpi-lbl">Net Value Recovered</div>
           </div>
-          <div class="kpi-trend good">Today</div>
+          <div class="kpi-trend good">From log</div>
         </div>
       </div>
 
@@ -261,10 +262,11 @@
       <div class="card mt-4">
         <div class="card-header">
           <h2 class="card-title">Active Batches</h2>
-          <div class="filter-row">
+            <div class="filter-row">
             <button class="filter-btn active" onclick="filterBatches('all', this)">All</button>
             <button class="filter-btn" onclick="filterBatches('urgent', this)">Urgent</button>
             <button class="filter-btn" onclick="filterBatches('pending', this)">Pending</button>
+            <button class="filter-btn" onclick="filterBatches('review', this)">In Review</button>
             <button class="filter-btn" onclick="filterBatches('processed', this)">Processed</button>
           </div>
         </div>
@@ -309,58 +311,28 @@
               </select>
             </div>
             <div class="sim-result">
-              <div class="sim-result-row">
+              <div class="sim-result-row" id="sim-row-separate">
                 <span>Separate-Pickup Net</span>
-                <span class="sim-amt negative" id="sim-separate">₹82.50</span>
+                <span class="sim-amt positive" id="sim-separate">₹82.50</span>
               </div>
-              <div class="sim-result-row">
+              <div class="sim-result-row" id="sim-row-coordinated">
                 <span>Coordinated Net</span>
                 <span class="sim-amt positive" id="sim-coordinated">₹282.50</span>
               </div>
               <div class="sim-result-row improvement">
                 <span>Modeled Improvement</span>
-                <span class="sim-amt highlight" id="sim-improvement">+₹200</span>
+                <span class="sim-amt highlight" id="sim-improvement">+₹200.00</span>
               </div>
             </div>
+            <div class="sim-disclaimer">Slide 9 baseline (40 kg pooled across 3 lots): ₹82.50 vs ₹282.50 (+₹200). All values are synthetic scenario outputs, not measured farmer income or field results.</div>
           </div>
         </div>
         <div class="card recent-outcomes">
           <div class="card-header">
             <h2 class="card-title">Recent Outcomes</h2>
           </div>
-          <div class="outcome-list">
-            <div class="outcome-item">
-              <div class="outcome-icon success">✅</div>
-              <div class="outcome-info">
-                <div class="outcome-id">TOM-098 · 60 kg</div>
-                <div class="outcome-dest">→ Juice Processing Unit, Rohini</div>
-              </div>
-              <div class="outcome-value">₹480</div>
-            </div>
-            <div class="outcome-item">
-              <div class="outcome-icon success">✅</div>
-              <div class="outcome-info">
-                <div class="outcome-id">TOM-095 · 35 kg</div>
-                <div class="outcome-dest">→ NGO Food Bank, Karol Bagh</div>
-              </div>
-              <div class="outcome-value">₹0 (Donated)</div>
-            </div>
-            <div class="outcome-item">
-              <div class="outcome-icon success">✅</div>
-              <div class="outcome-info">
-                <div class="outcome-id">TOM-091 · 80 kg</div>
-                <div class="outcome-dest">→ Retail Market, Lajpat Nagar</div>
-              </div>
-              <div class="outcome-value">₹960</div>
-            </div>
-            <div class="outcome-item">
-              <div class="outcome-icon warning">⚠️</div>
-              <div class="outcome-info">
-                <div class="outcome-id">TOM-088 · 25 kg</div>
-                <div class="outcome-dest">→ Composting (Loss)</div>
-              </div>
-              <div class="outcome-value text-red">₹0</div>
-            </div>
+          <div class="outcome-list" id="recent-outcomes-list">
+            <!-- Populated dynamically by JS -->
           </div>
         </div>
       </div>
@@ -420,7 +392,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Crop Type <span class="required">*</span></label>
-              <select id="f-crop" class="form-input">
+              <select id="f-crop" class="form-input" onchange="onCropChange()">
                 <option value="tomato">🍅 Tomatoes</option>
                 <option value="onion">🧅 Onions</option>
                 <option value="potato">🥔 Potatoes</option>
@@ -429,11 +401,11 @@
             </div>
             <div class="form-group">
               <label class="form-label">Quantity (kg) <span class="required">*</span></label>
-              <input type="number" id="f-qty" class="form-input" placeholder="e.g. 40" min="1" value="40" />
+              <input type="number" id="f-qty" class="form-input" placeholder="e.g. 40" min="1" step="0.5" required value="40" />
             </div>
             <div class="form-group">
               <label class="form-label">Harvest Age (days) <span class="required">*</span></label>
-              <input type="number" id="f-age" class="form-input" placeholder="e.g. 3" min="0" value="3" />
+              <input type="number" id="f-age" class="form-input" placeholder="e.g. 3" min="0" step="1" required value="3" />
             </div>
             <div class="form-group">
               <label class="form-label">Storage Condition</label>
@@ -453,6 +425,8 @@
             </div>
           </div>
 
+          <div id="register-error" class="form-error" role="alert"></div>
+
           <div class="form-actions">
             <button class="btn btn-outline" onclick="showPage('page-dashboard')">Cancel</button>
             <button class="btn btn-primary btn-lg" onclick="submitBatch()">Save & Continue to Review →</button>
@@ -471,12 +445,12 @@
             </ul>
           </div>
           <div class="card stats-card">
-            <h3>Today's Intake</h3>
+            <h3>Active Queue Snapshot</h3>
             <div class="today-stats">
-              <div class="ts-row"><span>Batches Registered</span><strong>18</strong></div>
-              <div class="ts-row"><span>Total Quantity</span><strong>1,240 kg</strong></div>
-              <div class="ts-row"><span>Avg. Harvest Age</span><strong>2.8 days</strong></div>
-              <div class="ts-row"><span>Avg. Batch Size</span><strong>68.9 kg</strong></div>
+              <div class="ts-row"><span>Active Batches</span><strong id="intake-count">8</strong></div>
+              <div class="ts-row"><span>Total Quantity</span><strong id="intake-qty">390 kg</strong></div>
+              <div class="ts-row"><span>Avg. Harvest Age</span><strong id="intake-age">3.0 days</strong></div>
+              <div class="ts-row"><span>Avg. Batch Size</span><strong id="intake-avg">48.8 kg</strong></div>
             </div>
           </div>
         </div>
@@ -511,10 +485,10 @@
     <main class="main-content">
       <div class="topbar">
         <div>
-          <h1 class="page-title">Quality Review — TOM-115</h1>
+          <h1 class="page-title" id="review-title">Quality Review — TOM-115</h1>
           <p class="page-sub">Step 2 of 4 — Human-verified visual assessment</p>
         </div>
-        <div class="batch-chip">📦 40 kg · Tomatoes · Day 3</div>
+        <div class="batch-chip" id="review-chip">📦 40 kg · Tomatoes · Day 3</div>
       </div>
 
       <div class="progress-steps horiz mb-4">
@@ -559,58 +533,59 @@
             </div>
           </div>
 
+          <div id="review-safety-banner" class="safety-lockout-banner" style="display:none">
+            <span>🛡️</span>
+            <span>Safety Rule Active: Grade D batches are strictly locked out of all food channels (juice, retail, NGO food banks). Downstream optimizer will allow only Composting / Biogas.</span>
+          </div>
+
           <div class="condition-checklist">
             <h3>Defect Checklist</h3>
             <div class="checklist-grid">
-              <label class="check-item"><input type="checkbox" /> Surface cracks or splits</label>
-              <label class="check-item"><input type="checkbox" checked /> Minor surface bruising</label>
-              <label class="check-item"><input type="checkbox" /> Mold or fungal growth</label>
-              <label class="check-item"><input type="checkbox" /> Over-ripening (soft)</label>
-              <label class="check-item"><input type="checkbox" /> Pest damage visible</label>
-              <label class="check-item"><input type="checkbox" checked /> Color non-uniformity</label>
+              <label class="check-item"><input type="checkbox" data-defect="Surface cracks or splits" /> Surface cracks or splits</label>
+              <label class="check-item"><input type="checkbox" data-defect="Minor surface bruising" /> Minor surface bruising</label>
+              <label class="check-item"><input type="checkbox" data-defect="Mold or fungal growth" /> Mold or fungal growth</label>
+              <label class="check-item"><input type="checkbox" data-defect="Over-ripening (soft)" /> Over-ripening (soft)</label>
+              <label class="check-item"><input type="checkbox" data-defect="Pest damage visible" /> Pest damage visible</label>
+              <label class="check-item"><input type="checkbox" data-defect="Color non-uniformity" /> Color non-uniformity</label>
             </div>
           </div>
 
           <div class="reviewer-sign">
             <div class="form-group">
-              <label class="form-label">Reviewed by (Operator Name)</label>
-              <input type="text" class="form-input" placeholder="Enter your name" value="Ramesh Kumar" />
+              <label class="form-label">Reviewed by (Operator Name) <span class="required">*</span></label>
+              <input type="text" id="r-operator" class="form-input" placeholder="Enter your name" value="Ramesh Kumar" />
             </div>
             <div class="form-group">
               <label class="form-label">Review Notes</label>
-              <textarea class="form-input" rows="2" placeholder="Additional observations...">Batch appears fresh, minor color variation observed in ~20% of produce. Recommended for secondary market.</textarea>
+              <textarea id="r-notes" class="form-input" rows="2" placeholder="Additional observations..."></textarea>
             </div>
           </div>
 
           <div class="form-actions">
             <button class="btn btn-outline" onclick="showPage('page-register')">← Back</button>
-            <button class="btn btn-primary btn-lg" onclick="showPage('page-priority')">Confirm & Continue to Priority →</button>
+            <button class="btn btn-primary btn-lg" onclick="confirmQualityReview()">Confirm & Continue to Priority →</button>
           </div>
         </div>
 
         <div class="review-sidebar">
           <div class="card ai-assist-card">
-            <div class="ai-badge">🤖 AI Assist (Prototype)</div>
-            <h3>AI Classification</h3>
-            <p class="ai-note">AI-assisted image classification is planned for the next development phase. Currently using human-verified visual assessment.</p>
-            <div class="ai-preview">
-              <div class="ai-tomato-vis">🍅🍅🍅🍅🍅<br/>🍅🟡🍅🍅🍅<br/>🍅🍅🍅🍅🍅</div>
-              <div class="ai-prediction">
-                <div class="ai-pred-row"><span>Grade A</span><div class="ai-bar"><div style="width:15%" class="ab-fill ab-a"></div></div><span>15%</span></div>
-                <div class="ai-pred-row"><span>Grade B</span><div class="ai-bar"><div style="width:68%" class="ab-fill ab-b"></div></div><span>68%</span></div>
-                <div class="ai-pred-row"><span>Grade C</span><div class="ai-bar"><div style="width:17%" class="ab-fill ab-c"></div></div><span>17%</span></div>
-              </div>
+            <div class="ai-badge">🤖 AI Assist — Planned</div>
+            <h3>AI Classification (Phase 3)</h3>
+            <p class="ai-note">AI-assisted image classification is a planned enhancement for the web MVP. Currently using human-verified visual assessment only.</p>
+            <div class="ai-planned-box">
+              <div class="ai-planned-title">Model Not Active in Web MVP</div>
+              <div class="ai-planned-sub">No automated grade predictions are generated here. Field-validated tomato defect model integration is scheduled under Phase 3 (Days 36–55).</div>
             </div>
-            <div class="ai-disclaimer">⚠️ AI suggestion requires human verification before use</div>
+            <div class="ai-disclaimer">⚠️ Human visual inspection is the active source of truth</div>
           </div>
           <div class="card safety-card">
             <div class="safety-icon">🛡️</div>
             <h3>Safety Requirements</h3>
             <p>Human review and destination eligibility are required before any food-channel routing decision.</p>
             <div class="safety-checks">
-              <div class="sc-row done">✅ Operator review completed</div>
-              <div class="sc-row pending">⏳ Destination eligibility check</div>
-              <div class="sc-row pending">⏳ Recovery partner confirmation</div>
+              <div class="sc-row pending" id="sc-review">⏳ Operator review pending confirmation</div>
+              <div class="sc-row pending" id="sc-elig">⏳ Destination eligibility check</div>
+              <div class="sc-row pending" id="sc-partner">⏳ Recovery partner confirmation</div>
             </div>
           </div>
         </div>
@@ -749,10 +724,10 @@
     <main class="main-content">
       <div class="topbar">
         <div>
-          <h1 class="page-title">Recovery Optimizer — TOM-115</h1>
+          <h1 class="page-title" id="recovery-title">Recovery Optimizer — TOM-115</h1>
           <p class="page-sub">Step 4 of 4 — Compare eligible recovery destinations</p>
         </div>
-        <div class="batch-chip urgent">⚡ Early Action Required</div>
+        <div class="batch-chip" id="recovery-chip">Monitor</div>
       </div>
 
       <div class="progress-steps horiz mb-4">
@@ -765,23 +740,28 @@
         <div class="pstep active">4<span>Recover</span></div>
       </div>
 
+      <div id="recovery-safety-banner" class="safety-lockout-banner" style="display:none">
+        <span>🛡️</span>
+        <span>SAFETY LOCKOUT ACTIVE (Grade D): All food-channel destinations (juice processing, retail market, NGO food bank) are blocked by policy. Only responsible non-food bio-recovery (Composting / Biogas) is eligible.</span>
+      </div>
+
       <!-- Batch Summary -->
       <div class="batch-summary-card card mb-4">
         <div class="bs-info">
-          <div class="bs-row"><span class="bs-lbl">Batch ID</span><span class="bs-val">TOM-115</span></div>
-          <div class="bs-row"><span class="bs-lbl">Crop</span><span class="bs-val">🍅 Tomatoes</span></div>
-          <div class="bs-row"><span class="bs-lbl">Quantity</span><span class="bs-val">40 kg</span></div>
-          <div class="bs-row"><span class="bs-lbl">Condition</span><span class="bs-val grade-b">Grade B — Good</span></div>
-          <div class="bs-row"><span class="bs-lbl">Priority</span><span class="bs-val priority-chip">Early Action</span></div>
-          <div class="bs-row"><span class="bs-lbl">Eligible Options</span><span class="bs-val">2 destinations</span></div>
+          <div class="bs-row"><span class="bs-lbl">Batch ID</span><span class="bs-val" id="bs-id">TOM-115</span></div>
+          <div class="bs-row"><span class="bs-lbl">Crop</span><span class="bs-val" id="bs-crop">🍅 Tomatoes</span></div>
+          <div class="bs-row"><span class="bs-lbl">Quantity</span><span class="bs-val" id="bs-qty">40 kg</span></div>
+          <div class="bs-row"><span class="bs-lbl">Condition</span><span class="bs-val grade-b" id="bs-grade">Grade B — Good</span></div>
+          <div class="bs-row"><span class="bs-lbl">Priority</span><span class="bs-val priority-chip" id="bs-priority">Monitor</span></div>
+          <div class="bs-row"><span class="bs-lbl">Eligible Options</span><span class="bs-val" id="bs-eligible">3 destinations</span></div>
         </div>
         <div class="bs-visual">
           <div class="urgency-meter">
-            <div class="um-label">Urgency Score</div>
+            <div class="um-label">Urgency Score (Rule-Based)</div>
             <div class="um-track">
-              <div class="um-fill" style="width: 68%"></div>
+              <div class="um-fill" id="um-fill" style="width: 35%"></div>
             </div>
-            <div class="um-score">68 / 100</div>
+            <div class="um-score" id="um-score">35 / 100</div>
           </div>
         </div>
       </div>
@@ -800,7 +780,7 @@
           <p id="dp-reason"></p>
         </div>
         <div class="dp-actions">
-          <button class="btn btn-primary btn-lg" onclick="confirmRecovery()">Confirm & Record Outcome →</button>
+          <button class="btn btn-primary btn-lg" id="dp-confirm-btn" onclick="confirmRecovery()">Confirm & Record Outcome →</button>
         </div>
       </div>
 
@@ -841,11 +821,7 @@
           <p class="page-sub">Outcome Tracker — Recovered kilograms · Net value · Disposal records</p>
         </div>
         <div class="topbar-actions">
-          <select class="select-input" style="width:auto">
-            <option>Last 7 Days</option>
-            <option>Last 30 Days</option>
-            <option>This Season</option>
-          </select>
+          <span class="synthetic-note">Illustrative Outcome Log</span>
         </div>
       </div>
 
@@ -854,67 +830,55 @@
         <div class="kpi-card kpi-green">
           <div class="kpi-icon">♻️</div>
           <div class="kpi-info">
-            <div class="kpi-num">342 kg</div>
-            <div class="kpi-lbl">Produce Recovered</div>
+            <div class="kpi-num" id="ana-recovered-kg">340 kg</div>
+            <div class="kpi-lbl">Produce Recovered (Food/Market)</div>
           </div>
-          <div class="kpi-trend good">+18% vs last week</div>
+          <div class="kpi-trend good">Excl. compost</div>
         </div>
         <div class="kpi-card kpi-blue">
           <div class="kpi-icon">💰</div>
           <div class="kpi-info">
-            <div class="kpi-num">₹18,450</div>
+            <div class="kpi-num" id="ana-recovered-value">₹3,618</div>
             <div class="kpi-lbl">Net Value Recovered</div>
           </div>
-          <div class="kpi-trend good">+₹2,800 vs last week</div>
+          <div class="kpi-trend good">From logged rows</div>
         </div>
         <div class="kpi-card kpi-orange">
-          <div class="kpi-icon">🗑️</div>
+          <div class="kpi-icon">🌱</div>
           <div class="kpi-info">
-            <div class="kpi-num">28 kg</div>
-            <div class="kpi-lbl">Composted / Biogas</div>
+            <div class="kpi-num" id="ana-compost-kg">60 kg</div>
+            <div class="kpi-lbl">Composted / Biogas (Non-Food)</div>
           </div>
-          <div class="kpi-trend good">-12% vs last week</div>
+          <div class="kpi-trend neutral">Grade D diverted</div>
         </div>
         <div class="kpi-card kpi-teal">
           <div class="kpi-icon">📊</div>
           <div class="kpi-info">
-            <div class="kpi-num">92.4%</div>
-            <div class="kpi-lbl">Recovery Rate</div>
+            <div class="kpi-num" id="ana-recovery-rate">85.0%</div>
+            <div class="kpi-lbl">Food/Market Recovery Rate</div>
           </div>
-          <div class="kpi-trend good">↑ Improving</div>
+          <div class="kpi-trend good">Of total logged</div>
         </div>
       </div>
 
       <!-- Charts Row -->
       <div class="charts-row mt-4">
         <div class="card chart-card">
-          <h2 class="card-title">Recovery by Destination (This Week)</h2>
+          <h2 class="card-title">Logged Volume by Destination (100% Total)</h2>
           <div class="bar-chart" id="dest-chart">
             <!-- Rendered by JS -->
           </div>
         </div>
         <div class="card chart-card">
-          <h2 class="card-title">Grade Distribution</h2>
+          <h2 class="card-title">Grade Distribution (By Weight)</h2>
           <div class="donut-chart-wrap">
             <div class="donut-chart">
-              <svg viewBox="0 0 120 120" class="donut-svg">
-                <circle cx="60" cy="60" r="45" fill="none" stroke="#e8f5e9" stroke-width="20"/>
-                <circle cx="60" cy="60" r="45" fill="none" stroke="#2e7d32" stroke-width="20"
-                  stroke-dasharray="84.8 197.9" stroke-dashoffset="0" class="donut-seg"/>
-                <circle cx="60" cy="60" r="45" fill="none" stroke="#66bb6a" stroke-width="20"
-                  stroke-dasharray="56.5 226.2" stroke-dashoffset="-84.8" class="donut-seg"/>
-                <circle cx="60" cy="60" r="45" fill="none" stroke="#ffa726" stroke-width="20"
-                  stroke-dasharray="42.4 240.3" stroke-dashoffset="-141.3" class="donut-seg"/>
-                <circle cx="60" cy="60" r="45" fill="none" stroke="#ef5350" stroke-width="20"
-                  stroke-dasharray="14.1 268.6" stroke-dashoffset="-183.7" class="donut-seg"/>
-                <text x="60" y="65" text-anchor="middle" class="donut-center-text">Grade</text>
+              <svg viewBox="0 0 120 120" class="donut-svg" id="donut-svg">
+                <!-- Rendered dynamically by JS -->
               </svg>
             </div>
-            <div class="donut-legend">
-              <div class="dl-item"><div class="dl-dot" style="background:#2e7d32"></div><span>Grade A — 30%</span></div>
-              <div class="dl-item"><div class="dl-dot" style="background:#66bb6a"></div><span>Grade B — 45%</span></div>
-              <div class="dl-item"><div class="dl-dot" style="background:#ffa726"></div><span>Grade C — 20%</span></div>
-              <div class="dl-item"><div class="dl-dot" style="background:#ef5350"></div><span>Grade D — 5%</span></div>
+            <div class="donut-legend" id="donut-legend">
+              <!-- Rendered dynamically by JS -->
             </div>
           </div>
         </div>
@@ -924,7 +888,7 @@
       <div class="card mt-4">
         <div class="card-header">
           <h2 class="card-title">Outcome Log</h2>
-          <span class="badge">24 records this week</span>
+          <span class="badge" id="outcome-count-badge">7 records logged</span>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -953,14 +917,14 @@
 <!-- SUCCESS MODAL -->
 <div id="success-modal" class="modal-overlay" style="display:none">
   <div class="modal-box">
-    <div class="modal-icon">🎉</div>
-    <h2>Outcome Recorded!</h2>
-    <p>Batch <strong>TOM-115</strong> has been successfully routed and the outcome logged.</p>
+    <div class="modal-icon" id="modal-icon">🎉</div>
+    <h2 id="modal-title">Outcome Recorded!</h2>
+    <p id="modal-desc">Batch <strong id="modal-batch-id">TOM-115</strong> has been successfully routed and the outcome logged.</p>
     <div class="modal-details">
-      <div class="md-row"><span>Destination</span><strong id="modal-dest">Juice Processing Unit, Rohini</strong></div>
-      <div class="md-row"><span>Quantity</span><strong>40 kg</strong></div>
-      <div class="md-row"><span>Net Recovery Value</span><strong class="text-green" id="modal-value">₹282.50</strong></div>
-      <div class="md-row"><span>Recorded By</span><strong>Ramesh Kumar</strong></div>
+      <div class="md-row"><span>Destination</span><strong id="modal-dest">—</strong></div>
+      <div class="md-row"><span>Quantity</span><strong id="modal-qty">—</strong></div>
+      <div class="md-row"><span>Net Recovery Value</span><strong class="text-green" id="modal-value">—</strong></div>
+      <div class="md-row"><span>Recorded By</span><strong id="modal-reviewer">—</strong></div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal()">Close</button>
